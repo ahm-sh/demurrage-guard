@@ -10,9 +10,9 @@ Shipping lines bill importers a daily fee (demurrage) once a container overstays
 
 ## How it works
 
-1. **AI reads.** An LLM extracts carrier, container, dates and amounts from the PDF. Anything it can't read, it asks a human for.
+1. **AI reads.** An LLM extracts carrier, container, dates and amounts from the PDF. Anything it can't read, it asks a human for. If one model fails, a second takes over.
 2. **Code proves.** A pure-Python engine recomputes every billed day: contract free time, weekends, holidays, closures, terminal gate records, the FMC 30-day rules. No AI and no database inside.
-3. **Two paths must agree.** An AI agent re-runs the audit through the engine's MCP server, and a guard checks it against the REST result. If they disagree, code wins.
+3. **Two paths must agree.** An AI agent re-runs the audit through the engine's MCP server (5 tools), and a guard checks it against the REST result. If they disagree, code wins.
 4. **A human decides.** Pay, dispute or settle, with a reason. The AI drafts the dispute letter, and code verifies every dollar in it came from the engine before the human signs off.
 5. **Everything is logged,** including every time the human overrode the AI.
 
